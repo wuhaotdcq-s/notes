@@ -1,0 +1,318 @@
+/* ======================================
+   自定义文字/表格基础样式（全局通用）
+   ====================================== */
+/* 自定义字体样式 - 加粗+黑色文字 */
+.font-jcys {
+    font-weight: bold;
+    color: var(--vp-c-black);
+}
+
+/* 自定义字体样式 - 仅加粗 */
+.font-jc {
+    font-weight: bold;
+}
+
+/* 自定义字体样式 - 蓝色文字+下划线 */
+.font-jcysxh {
+    color: var(--vp-c-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+}
+
+/* 自定义字体样式 - 黑色文字+下划线（备用） */
+.font-zybj {
+    color: var(--vp-c-black);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+}
+
+/* 全局表格基础样式 */
+table {
+    text-align: center;
+    border-collapse: collapse;
+}
+
+/* 全局段落样式 */
+p {
+    margin: 0.5em;
+}
+
+/* ======================================
+   页面布局核心样式（VitePress 全局布局）
+   ====================================== */
+#app {
+    max-width: 100%;
+}
+
+.vp-doc {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.VPSidebar {
+    background: var(--vp-c-bg-alt);
+}
+
+.VPSidebarGroup .title {
+    color: var(--vp-c-text-2);
+}
+
+.VPSidebarItem .link {
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.VPSidebarItem .link.active {
+    background: var(--vp-c-brand);
+    color: white;
+}
+
+/* ======================================
+   文档内容美化样式（正文区域）
+
+   选择器统一写成 :is(.vp-doc, .vscode-body)，同一份样式同时作用于：
+     - VitePress 站点：正文容器是 .vp-doc
+     - VS Code 内置 Markdown 预览：正文容器是 body.vscode-body
+   这样只需要维护一份规则，不会出现两处写法漂移。
+   （.vscode-body 在站点里不存在，对线上无任何影响）
+   ====================================== */
+:is(.vp-doc, .vscode-body) h1 {
+    border-bottom: 4px solid var(--vp-c-brand);
+    padding-bottom: 10px;
+}
+
+:is(.vp-doc, .vscode-body) h2 {
+    color: var(--vp-c-text-1);
+    margin-top: 2em;
+}
+
+:is(.vp-doc, .vscode-body) p {
+    line-height: 1.8;
+}
+
+:is(.vp-doc, .vscode-body) a {
+    color: var(--vp-c-brand);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+:is(.vp-doc, .vscode-body) a:hover {
+    text-decoration: underline;
+}
+
+:is(.vp-doc, .vscode-body) div[class*="language-"] {
+    background: var(--vp-code-block-bg);
+    border-radius: 8px;
+}
+
+:is(.vp-doc, .vscode-body) :not(pre) > code {
+    background: var(--vp-c-mute);
+    color: var(--vp-c-text-code);
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+}
+
+/* ======================================
+   VitePress 内置组件美化
+   ====================================== */
+.VPButton {
+    border-radius: 6px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.VPBadge {
+    border-radius: 4px;
+}
+
+.team .profile {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.VPHomeHero .name,
+.VPHomeHero .text {
+    font-size: clamp(2rem, 3vw, 3rem);
+    background: linear-gradient(120deg, var(--vp-c-brand), var(--vp-c-brand-light));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.VPHomeHero .tagline {
+    font-size: 1.5rem;
+    /* background: linear-gradient(120deg, var(--vp-c-brand), var(--vp-c-brand-light)); */
+    -webkit-text-fill-color: var(--vp-home-tagline-color);
+}
+
+.dark .VPHomeHero .tagline {
+    -webkit-text-fill-color: #ffffff;
+}
+
+.VPFeature .box {
+    border: 2px solid var(--vp-c-divider);
+    border-radius: 13px;
+    transition: transform 0.2s;
+}
+
+.VPFeature:hover {
+    transform: translateY(-8px);
+}
+
+/* ======================================
+   亮色/暗色模式主题变量（核心配置）
+   ====================================== */
+/* 根元素（亮色模式）主题变量 - 定义默认亮色模式下的基础样式 */
+:root {
+    --vp-c-bg: #ffffff; /* 页面主背景色：用于正文区域、页面主体背景 */
+    --vp-c-bg-alt: #f5f5f5; /* 备用背景色：用于侧边栏、卡片等辅助区域背景 */
+    /* 品牌色：VitePress 2 实际使用的是 --vp-c-brand-1/2/3/soft，
+       旧的 --vp-c-brand 已被标记为 DEPRECATED（仅作别名指向 brand-1）。
+       原始色值 #a6acff 在白底上对比度只有 2.11:1，作为链接色不可读，
+       因此亮色模式使用同色系加深后的色阶。 */
+    --vp-c-brand-1: #5a63d8; /* 主强调色：链接、激活项（白底 4.99:1，达 WCAG AA） */
+    --vp-c-brand-2: #4f57c9; /* 悬停态（5.93:1） */
+    --vp-c-brand-3: #4149b0; /* 实心按钮背景（白字 7.49:1） */
+    --vp-c-brand-soft: rgba(90, 99, 216, 0.14); /* 柔和背景：提示容器等 */
+    --vp-c-brand-light: #74d9a3; /* 自定义：用于首页标题渐变 */
+    --vp-c-text-1: #333333; /* 主要文字颜色：用于标题、正文等主要内容 */
+    --vp-c-text-2: #666666; /* 次要文字颜色：用于副标题、说明文字等 */
+    --vp-c-divider: #e0e0e0; /* 分割线颜色：用于边框、分割线等 */
+    --vp-c-mute: #f0f0f0; /* 静音背景色：用于内联代码、提示框等轻微突出区域 */
+    --vp-c-black: #000000; /* 黑色文字：用于需要纯黑显示的文字 */
+    --vp-c-blue: #007acc; /* 蓝色文字：用于特殊链接或标识性文字 */
+    --vp-code-block-bg: #f8f8f8; /* 代码块背景色：用于代码块容器背景 */
+    --vp-home-tagline-color: #00000069; /* 首页标语文字颜色：用于 Hero 区域标语文字 */
+}
+
+/* 暗色模式主题变量 - 当页面切换到 .dark 类时，覆盖亮色模式变量
+   VS Code 预览用 body.vscode-dark 表示暗色主题，所以一并匹配 */
+:is(.dark, .vscode-dark) {
+    --vp-c-bg: #1a1a1a; /* 暗色模式主背景色：用于正文区域、页面主体背景 */
+    --vp-c-bg-alt: #242424; /* 暗色模式备用背景色：用于侧边栏、卡片等辅助区域背景 */
+    /* 暗色模式品牌色：浅紫在深色背景上对比度充足，直接使用原始色值 */
+    --vp-c-brand-1: #a6acff; /* 主强调色（深底 8.26:1） */
+    --vp-c-brand-2: #bcc0ff; /* 悬停态（10.05:1） */
+    --vp-c-brand-3: #8b91f5; /* 实心按钮背景（6.19:1） */
+    --vp-c-brand-soft: rgba(166, 172, 255, 0.16); /* 柔和背景：提示容器等 */
+    --vp-c-brand-light: #74d9a3; /* 自定义：用于首页标题渐变 */
+    --vp-c-text-1: #e0e0e0; /* 暗色模式主要文字颜色：用于标题、正文等主要内容 */
+    --vp-c-text-2: #b0b0b0; /* 暗色模式次要文字颜色：用于副标题、说明文字等 */
+    --vp-c-divider: #3a3a3a; /* 暗色模式分割线颜色：用于边框、分割线等 */
+    --vp-c-mute: #2a2a2a; /* 暗色模式静音背景色：用于内联代码、提示框等轻微突出区域 */
+    --vp-c-black: #ffffff; /* 暗色模式黑色文字（实际为白色）：用于需要纯白显示的文字 */
+    --vp-c-blue: #6cb6ff; /* 暗色模式蓝色文字：用于特殊链接或标识性文字 */
+    --vp-code-block-bg: #2d2d2d; /* 暗色模式代码块背景色：用于代码块容器背景 */
+    --vp-home-tagline-color: #ffffff; /* 暗色模式首页标语文字颜色：用于 Hero 区域标语文字 */
+}
+
+@media (prefers-color-scheme: dark) {
+    .vp-doc {
+        color-scheme: dark;
+    }
+}
+
+/* ======================================
+   移动端适配样式（响应式布局）
+   ====================================== */
+@media (max-width: 768px) {
+    .VPContent {
+        padding: 0 16px;
+    }
+
+    .VPNavBarMenu {
+        display: none;
+    }
+
+    :is(.vp-doc, .vscode-body) h1 {
+        font-size: 2rem;
+    }
+
+    .DocSearch-Button {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+}
+
+/* ======================================
+   自定义容器/提示框样式
+   ====================================== */
+.custom-container {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 24px 0;
+}
+
+.custom-container.tip {
+    border-left: 4px solid var(--vp-c-brand);
+    background: var(--vp-c-brand-soft);
+}
+
+/* ======================================
+   表格强化样式（正文区域内的表格）
+   ====================================== */
+:is(.vp-doc, .vscode-body) table {
+    width: 100%;
+    max-width: 100%;
+    display: table;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+}
+
+@media screen and (max-width: 768px) {
+    :is(.vp-doc, .vscode-body) table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+:is(.vp-doc, .vscode-body) th {
+    background: var(--vp-c-bg-soft);
+    font-weight: 600;
+    padding: 12px 16px;
+    border: 1px solid var(--vp-c-divider);
+}
+
+:is(.vp-doc, .vscode-body) td {
+    padding: 10px 16px;
+    border: 1px solid var(--vp-c-divider);
+}
+
+:is(.vp-doc, .vscode-body) tbody tr:nth-child(even) {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+:is(.dark, .vscode-dark) :is(.vp-doc, .vscode-body) tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* ======================================
+   搜索栏样式自定义
+   ====================================== */
+/* 搜索按钮背景跟随导航栏：
+   - VitePress 2 的本地搜索按钮是 .VPNavBarSearchButton（默认 background: var(--vp-c-bg-alt)）
+   - Algolia 搜索按钮是 .DocSearch-Button，一并处理
+   导航栏本身是白色/渐变，这里不再给搜索框单独铺一层灰底，两者背景保持一致 */
+.VPNavBarSearchButton,
+.DocSearch-Button {
+    background-color: transparent;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* 亮色模式：去掉搜索框的灰色块，透出导航栏当前背景（白底或首页顶部的渐变） */
+:root:not(.dark) .VPNavBarSearchButton,
+:root:not(.dark) .DocSearch-Button {
+    background-color: transparent;
+}
+
+/* 悬停时用品牌柔和色提示可点击，避免透明后失去交互反馈
+   （选择器带上 :root:not(.dark)，权重高于 VitePress 组件内联的默认样式） */
+:root:not(.dark) .VPNavBarSearchButton:hover,
+:root:not(.dark) .DocSearch-Button:hover {
+    background-color: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+}
